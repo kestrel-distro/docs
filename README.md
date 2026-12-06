@@ -44,8 +44,12 @@ landing page, see
 - The **scheduling bridge** is the distinguishing piece: `linux-kestrel` adds a
   per-task hint to `sched_attr`, `libkestrel-hint` sets it,
   `kestrel-broker` places processes in resource-class cgroups, and
-  `scx_kestrel` reads the hint through `scx_bpf_task_hint()`. `scx_bpfland`
-  stays the default until the bench says otherwise.
+  `scx_kestrel` reads the hint through `scx_bpf_task_hint()`. `scx_kestrel` is
+  the session default (`/etc/scx_loader/config.toml`); `scx_bpfland` is the
+  fallback and the A/B in `kestrel-bench` is what keeps the default honest.
+- The **portable vault** puts an encrypted LUKS2 container on the medium, outside
+  the squashfs, so a session can read and write it without the ISO ever
+  changing. See [08 - Portable vault](08-portable-vault.md).
 - Publishing is a single GitHub Actions workflow in `kestrel-distro/packages`
   that builds each package from its source repository, signs them, and deploys
   the repository to Pages. See [06 - Publishing](06-publishing.md).
@@ -64,6 +68,10 @@ landing page, see
 | `kestrel-distro/scx` | `scx_kestrel` |
 | `kestrel-distro/scx-loader` | loader with `SupportedSched::Kestrel` |
 | `kestrel-distro/qtbase` | Qt base with Wayland explicit sync |
+| `kestrel-distro/zen-browser` | Zen overlay carrying the Firefox hint patch |
+| `kestrel-distro/firefox` | upstream mirror hosting the `kestrel/hint` branch |
+| `kestrel-distro/linux-cachyos` | mirror of the CachyOS kernel recipe |
+| `kestrel-distro/vault` | portable LUKS2 vault and its tools |
 | `kestrel-distro/packages` | signed `[kestrel]` repository |
 | `kestrel-distro/.github` | org profile and community files |
 
